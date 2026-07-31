@@ -7,18 +7,18 @@ To use the library, you need to:
 
 ### Include library in your program 
 ```
-include_once(aits_enterprise_user.php');
+require_once __DIR__ . '/aits_enterprise_user.php';
 ```
-### or use composer `composer require dpazuic\aits_enterprise_user`
+### or use composer `composer require uicosss\aits_enterprise_user`
 ```
-include_once('vendor/autoload.php');
+require_once __DIR__ . '/vendor/autoload.php';
 ```
-### Instantiate an object of class `dpazuic\aits_enterprise_user`
+### Instantiate an object of class `Uicosss\aits_enterprise_user`
 ```
 $netid = 'sparky'; 
 $campusDomain = 'uic.edu'; // Allowed: (uic.edu|uiuc.edu|illinois.edu|uis.edu|100|200|400)
 $senderAppID = 'YOUR_SENDER_APP_ID'; // Contact AITS for this
-$personApi = new dpazuic\aits_enterprise_user($netid, $campusDomain, $senderAppID);
+$personApi = new Uicosss\aits_enterprise_user($netid, $campusDomain, $senderAppID);
 ```
 
 ### Getting Results from an API call

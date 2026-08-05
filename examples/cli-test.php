@@ -6,7 +6,7 @@
  * Time: 10:27 AM
  */
 
-use Uicosss\aits_enterprise_user;
+use Uicosss\AITS\EnterpriseUser;
 
 try {
     require_once __DIR__ . '/../vendor/autoload.php';
@@ -29,7 +29,7 @@ try {
     }
 
     // Call the AITS EnterpriseUser API
-    $personAPI = new aits_enterprise_user($argv[2], $argv[3], $argv[1]);
+    $personAPI = new EnterpriseUser($argv[2], $argv[3], $argv[1]);
     $personAPI->dev();
 
     // Get the results of a call

@@ -6,60 +6,61 @@
  * Time: 10:27 AM
  */
 
-namespace Uicosss;
+namespace Uicosss\AITS;
 
 use Exception;
+use stdClass;
 
-class aits_enterprise_user
+class EnterpriseUser
 {
     /**
      * The UIN you are querying for
      *
      * @var string
      */
-    protected $netid;
+    protected string $netid;
 
     /**
-     * @var
+     * @var string
      */
-    protected $domain;
+    protected string $domain;
 
     /**
      * The senderAppID provided by AITS when registering your app's access with the AITS Term API
      *
      * @var string
      */
-    protected $senderAppID;
+    protected string $senderAppID;
 
     /**
      * The result of an AITS term request call
      *
      * @var object
      */
-    protected $response;
+    protected object $response;
 
     /**
      * The UIN returned after running findPerson()
      *
-     * @var string
+     * @var string|null
      */
-    protected $uin;
+    protected ?string $uin;
 
     /**
      * Boolean used to determine if AITS dev endpoint should be utilized
      *
      * @var bool
      */
-    protected $dev = false;
+    protected bool $dev = false;
 
     /**
      * aits_enterprise_user constructor.
-     * @param null $netID
-     * @param null $domain
-     * @param null $senderAppID
+     * @param string $netID
+     * @param string $domain
+     * @param string $senderAppID
      * @throws Exception
      */
-    public function __construct($netID = null, $domain = null, $senderAppID = null)
+    public function __construct(string $netID, string $domain, string $senderAppID)
     {
         // Set the netID to be queried
         $this->setNetId($netID);
@@ -137,10 +138,11 @@ class aits_enterprise_user
     /**
      * Method that returns the value of $this->response
      *
+     * @param string $outputFormat
      * @return object
      * @throws Exception
      */
-    public function getResponse($outputFormat = 'json')
+    public function getResponse(string $outputFormat = 'json'): object
     {
         // Validate format
         $outputFormat = $this->checkFormatParam($outputFormat);
@@ -173,17 +175,17 @@ class aits_enterprise_user
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    public function getDomain()
+    public function getDomain(): string
     {
         return $this->domain;
     }
 
     /**
-     * @return mixed
+     * @return string|null
      */
-    public function getUin()
+    public function getUin(): ?string
     {
         return $this->uin;
     }
@@ -192,7 +194,6 @@ class aits_enterprise_user
      * Method used to communicate with the AITS Term API and return data in a specified format
      * https://www.aits.uillinois.edu/cms/One.aspx?portalId=558&pageId=632773
      *
-     * @param string $outputFormat
      * @throws Exception
      */
     public function findPerson()
@@ -217,7 +218,7 @@ class aits_enterprise_user
 
         if (curl_getinfo($curl, CURLINFO_HTTP_CODE) == 200) {
             // Cache the response in $this->response
-            $this->response = new \stdClass();
+            $this->response = new stdClass();
             $this->response->type = 'JSON';
             $this->response->data = $response;
 

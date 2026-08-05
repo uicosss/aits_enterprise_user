@@ -13,12 +13,12 @@ require_once __DIR__ . '/aits_enterprise_user.php';
 ```
 require_once __DIR__ . '/vendor/autoload.php';
 ```
-### Instantiate an object of class `Uicosss\aits_enterprise_user`
+### Instantiate an object of class `Uicosss\AITS\EnterpriseUser`
 ```
 $netid = 'sparky'; 
 $campusDomain = 'uic.edu'; // Allowed: (uic.edu|uiuc.edu|illinois.edu|uis.edu|100|200|400)
 $senderAppID = 'YOUR_SENDER_APP_ID'; // Contact AITS for this
-$personApi = new Uicosss\aits_enterprise_user($netid, $campusDomain, $senderAppID);
+$personApi = new Uicosss\AITS\EnterpriseUser($netid, $campusDomain, $senderAppID);
 ```
 
 ### Getting Results from an API call
